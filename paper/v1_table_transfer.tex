@@ -1,0 +1,34 @@
+\begin{table}[!tbp]\centering\small
+\caption{Training transfer pilot on dense Qwen3.6-27B with thinking enabled
+(\texttt{TRANSFER\_PILOT\_V4\_REGISTRATION.md}). A1 and A2 add rank-32 LoRA adapters trained by the same
+context-distilled rejection-sampling procedure for 32 optimizer steps on matched supervised tokens per step:
+A1 on 121 grader-passed runs from training-range synthetic stores, A2 on 217 grader-passed runs from
+non-commerce operational tasks. Every evaluation run used the neutral system prompt and submitted within 70
+calls. \emph{Solved}: task-level solve rate, pooling an arm's seeds. \emph{Field score}: mean share of a
+run's fields right. \emph{Money}: share of runs with a money field off by more than 1\% and more than 1.00.
+\emph{False alarm}: share wrong on routine fields where the status-trusting answer equals the key.
+Differences in points with 95\% two-level bootstrap intervals (tasks, then seeds).}
+\label{tab:transfer}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Solved & Field score & Runs solved & Money & False alarm \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Real stores, routine (primary)}: 104 tasks} \\
+\quad A0 base & 26.0\% & 45.2\% & 27/104 & 59.1\% & 10.9\% \\
+\quad A2 control (2 seeds) & 25.0\% & 46.7\% & 52/208 & 54.5\% & 11.8\% \\
+\quad A1 OperatorBench (2 seeds) & 27.9\% & 52.3\% & 58/208 & 50.6\% & 4.5\% \\
+\quad A1$-$A2 & $+2.9$ $[-2.4, +8.7]$ & $+5.6$ $[-0.3, +11.8]$ & & & \\
+\quad A1$-$A0 & $+1.9$ $[-3.8, +7.7]$ & $+7.1$ $[+1.3, +12.8]$ & & & \\
+\quad A2$-$A0 & $-1.0$ $[-5.3, +2.9]$ & $+1.4$ $[-3.7, +6.8]$ & & & \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Synthetic stores, hidden test (training check)}: 90 tasks} \\
+\quad A0 base & 7.8\% & 30.5\% & 7/90 & 65.3\% & -- \\
+\quad A2 control (2 seeds) & 7.2\% & 31.4\% & 13/180 & 65.3\% & -- \\
+\quad A1 OperatorBench (2 seeds) & 20.0\% & 43.1\% & 36/180 & 46.7\% & -- \\
+\quad A1$-$A2 & $+12.8$ $[+5.0, +20.6]$ & $+11.6$ $[+5.5, +18.1]$ & & & \\
+\quad A1$-$A0 & $+12.2$ $[+4.4, +20.0]$ & $+12.6$ $[+6.7, +18.5]$ & & & \\
+\quad A2$-$A0 & $-0.6$ $[-5.6, +4.4]$ & $+0.9$ $[-3.6, +5.5]$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}

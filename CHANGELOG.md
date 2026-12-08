@@ -112,5 +112,5 @@ scores. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 - One task of the real-store hard split (frozen 2 December 2026). A blind re-derivation after the freeze
   found a second defensible reading of its question that changes graded fields. Its key was not changed: the
-  task is voided for every model, and the paper reports the split over the other nine tasks, with the
+  task is voided for every model, and the paper reports the split over the other seven scored tasks, with the
   voided task as a sensitivity row.

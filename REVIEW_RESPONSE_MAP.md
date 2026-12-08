@@ -100,6 +100,43 @@ Status:
 7. **Data the paper waits for.** Routine, data-track and synthetic-test freezes and runs; the dev split (Appendix C);
    the Claude API reruns on the hardened split (in progress).
 
+## V1 recritique (7 December 2026, A15–A26): what changed in this release
+
+The recritique re-read V1 from a licensing desk. It credits the protocol rebuild and the pilot, and objects as
+follows. Our responses, by status:
+
+Answered in this release:
+
+- **A19 / abstract precision.** The abstract now states the field-level gain with the control's money-error
+  movement shown (54.5%), and states that strict task-level solves --- the protocol's primary --- do not separate
+  (+2.9 points, −2.4 to +8.7). §6.7 prose carries the control's money-error number next to the trained arm's.
+  "Moves every metric by at most 1.4 points" (an earlier abstract wording) was wrong for money errors and is
+  withdrawn.
+- **A16 / the 91% sentence.** The abstract now qualifies it in place: most of the baseline's misses come from
+  misreading store time, returns and payment policy, not fictitious records. §4.5 and the limitations already
+  carried the split (33% with the post-checkout add-on trigger, 7.3% without); the abstract now agrees with them.
+- **A25 / changelog and version gap.** The changelog's "other nine tasks" is corrected to seven scored. The
+  repository PDF is now the 7 December build (the one with §6.7 and Table 11); the transfer-pilot registrations
+  V2–V4, the pilot result data and the table generator are added to the release with checksums, so the public
+  repository no longer contradicts the supplied paper on whether the transfer pilot ran.
+
+Acknowledged, founder-gated (unchanged in kind, now sharper in scope):
+
+- **A15 / unbundling.** Eval (P2) and training rights (P3/P4) are separate SKUs; the paper's §4.8 licence
+  paragraph already separates them and the pricing conversation will too.
+- **A22 / rights.** Specimen agreements, the re-identification test and exclusivity representations are founder
+  items (C1–C3); the response map keeps them open rather than claiming them.
+- **A20 / keys and checker contamination.** The Astra-checker fingerprint is disclosed in the paper (§6.7 note
+  and Table 3's ‡); we agree the clean comparison is Gemini 4 Neon's routine row and do not dispute reading V1's
+  cross-model table with that in mind.
+- **A17 / sim-to-real, A18 / hardened n=7, A21 / marketing causal core, A23 / scale, A24 / construct.** All
+  four are stated with intervals and limitations in the paper; the recritique's readings of them are consistent
+  with ours. Where they counsel against citing the hardened number or the pair-prediction ceiling as headline
+  claims, the paper already keeps them subordinate to the routine split.
+- **A26 / a transfer study trained on real packs.** The registered protocol anticipates it; the 27B pilot is the
+  in-house probe. The lab-side study (fresh merchants, buyer-chosen sampling, real-pack arm, $ per accepted
+  workflow) is C7, and this release is what a lab would need to begin it.
+
 ## Founder decisions (C-items)
 
 C1 rights and chain of title; C2 privacy review and re-identification test; C3 training and exclusivity
