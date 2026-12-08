@@ -208,11 +208,12 @@ class OpenAI:
         body = {
             "model": self.model,
             "max_output_tokens": 60000,
-            "reasoning": {"effort": self.effort},
             "tool_choice": "auto",
             "tools": [{"type": "function", **t, "strict": False} for t in TOOLS],
             "input": self.items,
         }
+        if self.effort and self.effort.lower() not in ("none", "off"):
+            body["reasoning"] = {"effort": self.effort}
         reply = post_json(self.url, {"Authorization": f"Bearer {self.key}"}, body)
         output = reply.get("output") or []
         self.items.extend(output)
