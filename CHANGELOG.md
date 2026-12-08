@@ -4,6 +4,27 @@ This file lists every change to the benchmark's tasks, keys, records, grader and
 [semantic versioning](https://semver.org); [CONTRIBUTING.md](CONTRIBUTING.md#versions) says what each part means for
 scores. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-12-07
+
+### Added
+
+- The 7 December paper build: the training transfer pilot (section 6.7, Table 11) with its registrations
+  (`protocols/TRANSFER_PILOT_V2_REGISTRATION.md` through V4), the pilot result data and the table generator.
+- `protocols/TRANSFER_PILOT_V5_REGISTRATION.md`: the real-pack arm, registered 7 December 2026 before any v5
+  rollout --- the same student and procedure as v4, trained on real merchant packs from newly cleared stores
+  disjoint from every V1 evaluation split, with the false-void rate on genuine typed payments and cost per
+  accepted workflow as guardrails. Results will be published as a dated update in the coming days, together
+  with the twelve-operator human baseline (`protocols/HUMAN_BASELINE_PROTOCOL.md`).
+
+### Changed
+
+- The abstract now states the control's money-error movement (54.5%) next to the trained arm's, and states that
+  strict task-level solves, the protocol's primary, do not separate (+2.9 points, -2.4 to +8.7). An earlier
+  wording ("moves every metric by at most 1.4 points") was wrong for money errors and is withdrawn.
+- The abstract's 91% baseline-miss sentence is qualified in place: most misses come from misreading store time,
+  returns and payment policy, not fictitious records.
+- The hard-split changelog note now reads "the other seven scored tasks" (was nine).
+
 ## [1.1.0] - 2026-12-04
 
 ### Added
