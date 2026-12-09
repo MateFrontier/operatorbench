@@ -14,14 +14,14 @@ authors:
   - given-names: Rory
     family-names: Garton-Smith
     affiliation: "Mate Labs, Checkmate Intelligence Inc."
-  - given-names: Elliot
-    family-names: Rampono
+  - given-names: Harry
+    family-names: Dixon
     affiliation: "Mate Labs, Checkmate Intelligence Inc."
   - given-names: Cody
     family-names: George
     affiliation: "Mate Labs, Checkmate Intelligence Inc."
-  - given-names: Harry
-    family-names: Dixon
+  - given-names: Elliot
+    family-names: Rampono
     affiliation: "Mate Labs, Checkmate Intelligence Inc."
   - given-names: Fletcher
     family-names: Ehlers
@@ -58,12 +58,12 @@ preferred-citation:
   authors:
     - given-names: Rory
       family-names: Garton-Smith
-    - given-names: Elliot
-      family-names: Rampono
-    - given-names: Cody
-      family-names: George
     - given-names: Harry
       family-names: Dixon
+    - given-names: Cody
+      family-names: George
+    - given-names: Elliot
+      family-names: Rampono
     - given-names: Fletcher
       family-names: Ehlers
     - given-names: Sofia

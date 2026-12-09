@@ -1,6 +1,6 @@
 # SellerBench v1
 
-Rory Garton-Smith, Elliot Rampono, Cody George, Harry Dixon, Fletcher Ehlers, Sofia DeMay, Ashley Volpert, Brod
+Rory Garton-Smith, Harry Dixon, Cody George, Elliot Rampono, Fletcher Ehlers, Sofia DeMay, Ashley Volpert, Brod
 Rampono, Josh Bode, Paul Lanyon · Mate Labs, Checkmate Intelligence Inc.
 
 Paper: [paper/SellerBench_v1.pdf](paper/SellerBench_v1.pdf)
@@ -248,7 +248,7 @@ Check a copy with `python scripts/release_checks.py checksums`, `sha256sum -c SH
 ```
 @misc{matelabs2026sellerbench,
   title        = {SellerBench v1: Are Frontier Agents Ready for Real Stores?},
-  author       = {Garton-Smith, Rory and Rampono, Elliot and George, Cody and Dixon, Harry and Ehlers, Fletcher and
+  author       = {Garton-Smith, Rory and Dixon, Harry and George, Cody and Rampono, Elliot and Ehlers, Fletcher and
                   DeMay, Sofia and Volpert, Ashley and Rampono, Brod and Bode, Josh and Lanyon, Paul},
   organization = {Mate Labs, Checkmate Intelligence Inc.},
   year         = {2026},
