@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check an OperatorBench release: checksums, the generator's rebuild of the synthetic stores, and solution notes.
+"""Check a SellerBench release: checksums, the generator's rebuild of the synthetic stores, and solution notes.
 
     python scripts/release_checks.py checksums            # every file matches SHA256SUMS, and every file is listed
     python scripts/release_checks.py regenerate           # rebuild the smallest dev store with generator/ and compare

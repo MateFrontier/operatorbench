@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use OperatorBench, please cite it as below."
+message: "If you use SellerBench, please cite it as below."
 type: dataset
-title: "OperatorBench V1"
-version: 1.0.0
-date-released: "2026-12-03"
+title: "SellerBench v1"
+version: 1.3.0
+date-released: "2026-12-09"
 abstract: >-
   A benchmark of whether AI agents can do an online store's back-office work (month-end finance, operations,
   customers and support) from the store's own exported records. Each task asks a business question with an exact,
@@ -29,14 +29,20 @@ authors:
   - given-names: Sofia
     family-names: DeMay
     affiliation: "Mate Labs, Checkmate Intelligence Inc."
-  - given-names: Shounak
-    family-names: Chattopadhyay
-    affiliation: "Mate Labs, Checkmate Intelligence Inc."
   - given-names: Ashley
     family-names: Volpert
     affiliation: "Mate Labs, Checkmate Intelligence Inc."
-repository-code: "https://github.com/MateFrontier/operatorbench"
-url: "https://labs.usemate.ai/operatorbench"
+  - given-names: Brod
+    family-names: Rampono
+    affiliation: "Mate Labs, Checkmate Intelligence Inc."
+  - given-names: Josh
+    family-names: Bode
+    affiliation: "Mate Labs, Checkmate Intelligence Inc."
+  - given-names: Paul
+    family-names: Lanyon
+    affiliation: "Mate Labs, Checkmate Intelligence Inc."
+repository-code: "https://github.com/MateFrontier/sellerbench"
+url: "https://labs.usemate.ai/sellerbench"
 license:
   - CC-BY-4.0
   - MIT
@@ -48,7 +54,7 @@ keywords:
   - synthetic data
 preferred-citation:
   type: report
-  title: "OperatorBench V1: Frontier Agents Ace Synthetic Stores and Stumble on Real Ones"
+  title: "SellerBench v1: Are Frontier Agents Ready for Real Stores?"
   authors:
     - given-names: Rory
       family-names: Garton-Smith
@@ -62,11 +68,15 @@ preferred-citation:
       family-names: Ehlers
     - given-names: Sofia
       family-names: DeMay
-    - given-names: Shounak
-      family-names: Chattopadhyay
     - given-names: Ashley
       family-names: Volpert
+    - given-names: Brod
+      family-names: Rampono
+    - given-names: Josh
+      family-names: Bode
+    - given-names: Paul
+      family-names: Lanyon
   institution:
     name: "Mate Labs, Checkmate Intelligence Inc."
   year: 2026
-  url: "https://labs.usemate.ai/operatorbench"
+  url: "https://labs.usemate.ai/sellerbench"

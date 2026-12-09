@@ -4,7 +4,7 @@ Thank you for checking our work. Key disputes are the most useful thing you can 
 
 ## Report a key error
 
-Use the [key dispute](https://github.com/MateFrontier/operatorbench/issues/new?template=key_dispute.yml) template
+Use the [key dispute](https://github.com/MateFrontier/sellerbench/issues/new?template=key_dispute.yml) template
 for a dev or preview task. Tell us:
 
 - the task id and the field you dispute;

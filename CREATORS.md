@@ -1,4 +1,4 @@
-# Filming OperatorBench V1
+# Filming SellerBench V1
 
 A five-minute segment that shows whether a model can be trusted with a store's numbers.
 

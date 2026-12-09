@@ -1,6 +1,6 @@
 # The preview benchmark
 
-Before V1, we shared a preview of OperatorBench privately with AI lab teams for review. This folder holds its
+Before V1, we shared a preview of SellerBench privately with AI lab teams for review. This folder holds its
 synthetic benchmark: 150 tasks on 16 synthetic stores, with every question, every store's records and every answer
 key. The keys are public, so anyone can rescore the paper's synthetic numbers.
 

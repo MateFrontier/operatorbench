@@ -1,4 +1,4 @@
-# Review response map: OperatorBench V1
+# Review response map: SellerBench v1
 
 Each criticism in the three reviews of the preview (from reviewers at the GPT-6.2, GLM and Grok model families),
 the triage item it belongs to (F1–F21 fixed by us, C1–C11 decisions only Mate's founder can make), and where

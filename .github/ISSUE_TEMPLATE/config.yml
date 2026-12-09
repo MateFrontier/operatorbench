@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a leaked secret, hidden-split material or personal data
-    url: https://github.com/MateFrontier/operatorbench/security/advisories/new
+    url: https://github.com/MateFrontier/sellerbench/security/advisories/new
     about: Report it privately. Never in a public issue. SECURITY.md says what to include.
   - name: A score on the hidden test or real-store splits
     url: https://labs.usemate.ai/contact

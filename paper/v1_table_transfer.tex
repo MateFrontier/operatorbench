@@ -1,34 +1,47 @@
-\begin{table}[!tbp]\centering\small
-\caption{Training transfer pilot on dense Qwen3.6-27B with thinking enabled
-(\texttt{TRANSFER\_PILOT\_V4\_REGISTRATION.md}). A1 and A2 add rank-32 LoRA adapters trained by the same
-context-distilled rejection-sampling procedure for 32 optimizer steps on matched supervised tokens per step:
-A1 on 121 grader-passed runs from training-range synthetic stores, A2 on 217 grader-passed runs from
-non-commerce operational tasks. Every evaluation run used the neutral system prompt and submitted within 70
-calls. \emph{Solved}: task-level solve rate, pooling an arm's seeds. \emph{Field score}: mean share of a
-run's fields right. \emph{Money}: share of runs with a money field off by more than 1\% and more than 1.00.
-\emph{False alarm}: share wrong on routine fields where the status-trusting answer equals the key.
-Differences in points with 95\% two-level bootstrap intervals (tasks, then seeds).}
+\begin{table*}[!tbp]\centering\small
+\caption{Post-training transfer experiments on dense Qwen3.6-27B with thinking enabled
+(\texttt{TRANSFER\_PILOT\_V4}, \texttt{V5}, \texttt{V6}). Every evaluation run uses the neutral system prompt
+under blind checkpoint codes with zero train/test merchant overlap (\texttt{merchant\_id} overlap $= 0$).
+\emph{Top (v6)}: 2-fold out-of-merchant evaluation across all 105 routine real stores comparing on-policy
+synthetic SFT (\textbf{A1-Synth}, rank 32), gentle on-policy real-store adaptation from A1-Synth
+(\textbf{A1-Sim+Real}, 53 and 47 solved real tasks per fold), and off-policy 397B-teacher SFT and SFT+DPO
+(\textbf{A1-Real}, rank 64) against base (\textbf{A0}) and equal-compute non-commerce control (\textbf{A2}).
+\emph{Middle (v5)}: equal-compute on-policy four-arm comparison on 49 held-out real merchants (2 trials per
+checkpoint). \emph{Bottom (v4)}: synthetic hidden-test training check. Differences in points with 95\%
+two-level bootstrap intervals (tasks, then seeds).}
 \label{tab:transfer}
-\setlength{\tabcolsep}{3.8pt}
-\begin{tabular}{@{}lrrrrr@{}}
+\footnotesize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Arm & Solved & Field score & Runs solved & Money & False alarm \\
+Arm & Solved & Field score & Runs solved & Money & Med.\ \$ err & False alarm \\
 \midrule
-\multicolumn{6}{@{}l}{\emph{Real stores, routine (primary)}: 104 tasks} \\
-\quad A0 base & 26.0\% & 45.2\% & 27/104 & 59.1\% & 10.9\% \\
-\quad A2 control (2 seeds) & 25.0\% & 46.7\% & 52/208 & 54.5\% & 11.8\% \\
-\quad A1 OperatorBench (2 seeds) & 27.9\% & 52.3\% & 58/208 & 50.6\% & 4.5\% \\
-\quad A1$-$A2 & $+2.9$ $[-2.4, +8.7]$ & $+5.6$ $[-0.3, +11.8]$ & & & \\
-\quad A1$-$A0 & $+1.9$ $[-3.8, +7.7]$ & $+7.1$ $[+1.3, +12.8]$ & & & \\
-\quad A2$-$A0 & $-1.0$ $[-5.3, +2.9]$ & $+1.4$ $[-3.7, +6.8]$ & & & \\
+\multicolumn{7}{@{}l}{\emph{All routine real stores, 2-fold out-of-merchant (v6)}: 105 stores, 945 runs (overlap $= 0$)} \\
+\quad A0 base & 25.7\% & 45.1\% & 27/105 & 59.6\% & \$1,093 & 10.9\% \\
+\quad A2 control, r64 (2 seeds) & 25.2\% & 45.9\% & 53/210 & 56.7\% & \$726 & 8.2\% \\
+\quad A1-Synth on-policy (2 seeds) & 27.6\% & 52.1\% & 58/210 & 51.1\% & \$316 & 4.5\% \\
+\quad A1-Sim+Real on-policy (2 seeds) & 26.2\% & 50.7\% & 55/210 & 54.8\% & \$460 & 6.4\% \\
+\quad A1-Real 397B SFT, r64 (2 folds) & 25.7\% & 47.4\% & 27/105 & 59.6\% & \$528 & 9.1\% \\
+\quad A1-Real 397B+DPO, r64 (2 folds) & 24.8\% & 46.5\% & 26/105 & 55.7\% & \$895 & 9.1\% \\
+\quad A1-Synth$-$A2 & $+2.4$ $[-2.4, +7.1]$ & $+6.2$ $[+1.0, +11.4]$ & & & & \\
+\quad A1-Synth$-$A0 & $+1.9$ $[-3.3, +7.1]$ & $+7.0$ $[+1.3, +12.5]$ & & & & \\
+\quad A1-Sim+Real$-$A2 & $+1.0$ $[-4.8, +6.7]$ & $+4.8$ $[-0.3, +10.0]$ & & & & \\
+\quad A1-Sim+Real$-$A0 & $+0.5$ $[-5.7, +6.7]$ & $+5.6$ $[+0.0, +11.0]$ & & & & \\
+\quad A1-Real (397B+DPO)$-$A2 & $-0.5$ $[-7.6, +6.7]$ & $+0.6$ $[-5.8, +7.1]$ & & & & \\
 \midrule
-\multicolumn{6}{@{}l}{\emph{Synthetic stores, hidden test (training check)}: 90 tasks} \\
-\quad A0 base & 7.8\% & 30.5\% & 7/90 & 65.3\% & -- \\
-\quad A2 control (2 seeds) & 7.2\% & 31.4\% & 13/180 & 65.3\% & -- \\
-\quad A1 OperatorBench (2 seeds) & 20.0\% & 43.1\% & 36/180 & 46.7\% & -- \\
-\quad A1$-$A2 & $+12.8$ $[+5.0, +20.6]$ & $+11.6$ $[+5.5, +18.1]$ & & & \\
-\quad A1$-$A0 & $+12.2$ $[+4.4, +20.0]$ & $+12.6$ $[+6.7, +18.5]$ & & & \\
-\quad A2$-$A0 & $-0.6$ $[-5.6, +4.4]$ & $+0.9$ $[-3.6, +5.5]$ & & & \\
+\multicolumn{7}{@{}l}{\emph{Held-out real merchants, equal-compute on-policy (v5)}: 49 stores, 2 trials/ckpt (686 runs)} \\
+\quad A0 base & 23.5\% & 47.9\% & 23/98 & 60.7\% & \$520 & 1.9\% \\
+\quad A2 control (2 seeds) & 25.0\% & 50.3\% & 49/196 & 52.1\% & \$481 & 1.9\% \\
+\quad A1-Synth on-policy SFT (2 seeds) & 26.0\% & 53.8\% & 51/196 & 53.0\% & \$225 & 3.7\% \\
+\quad A1-Real on-policy SFT (2 seeds) & 27.6\% & 53.8\% & 54/196 & 51.8\% & \$268 & 5.6\% \\
+\quad A1-Real$-$A2 & $+2.6$ $[-5.1, +10.7]$ & $+3.4$ $[-2.7, +9.9]$ & & & & \\
+\quad A1-Real$-$A0 & $+4.1$ $[-2.0, +11.2]$ & $+5.8$ $[-0.1, +12.6]$ & & & & \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Synthetic stores, hidden test (v4 training check)}: 90 tasks, 1 trial/ckpt} \\
+\quad A0 base & 7.8\% & 30.5\% & 7/90 & 65.3\% & -- & -- \\
+\quad A2 control (2 seeds) & 7.2\% & 31.4\% & 13/180 & 65.3\% & -- & -- \\
+\quad A1-Synth on-policy SFT (2 seeds) & 20.0\% & 43.1\% & 36/180 & 46.7\% & -- & -- \\
+\quad A1-Synth$-$A2 & $+12.8$ $[+5.0, +20.6]$ & $+11.6$ $[+5.5, +18.1]$ & & & & \\
+\quad A1-Synth$-$A0 & $+12.2$ $[+4.4, +20.0]$ & $+12.6$ $[+6.7, +18.5]$ & & & & \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}

@@ -4,6 +4,17 @@ This file lists every change to the benchmark's tasks, keys, records, grader and
 [semantic versioning](https://semver.org); [CONTRIBUTING.md](CONTRIBUTING.md#versions) says what each part means for
 scores. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.0] - 2026-12-09
+
+### Changed
+
+- Renamed the benchmark and technical report from OperatorBench V1 to **SellerBench v1** (`paper/SellerBench_v1.pdf`,
+  `https://labs.usemate.ai/sellerbench`, `https://github.com/MateFrontier/sellerbench`), added the cover page, and
+  updated the author list.
+- Completed the registered `v5` four-arm real-merchant pilot and the `v6` two-fold out-of-merchant evaluation across all
+  105 routine real stores (`paper/transfer_pilot_v5.json`, `paper/transfer_pilot_v6.json`,
+  `protocols/TRANSFER_PILOT_V5_REAL_REGISTRATION.md`, `protocols/TRANSFER_PILOT_V6_REGISTRATION.md`).
+
 ## [1.2.0] - 2026-12-07
 
 ### Added

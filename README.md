@@ -1,11 +1,11 @@
-# OperatorBench V1
+# SellerBench v1
 
-Rory Garton-Smith, Elliot Rampono, Cody George, Harry Dixon, Fletcher Ehlers, Sofia DeMay, Shounak Chattopadhyay, Ashley
-Volpert · Mate Labs, Checkmate Intelligence Inc.
+Rory Garton-Smith, Elliot Rampono, Cody George, Harry Dixon, Fletcher Ehlers, Sofia DeMay, Ashley Volpert, Brod
+Rampono, Josh Bode, Paul Lanyon · Mate Labs, Checkmate Intelligence Inc.
 
-Paper: [paper/OperatorBench_V1.pdf](paper/OperatorBench_V1.pdf)
+Paper: [paper/SellerBench_v1.pdf](paper/SellerBench_v1.pdf)
 
-Paper and leaderboard: https://labs.usemate.ai/operatorbench
+Paper and leaderboard: https://labs.usemate.ai/sellerbench
 
 Are frontier agents ready for real stores? We gave the same agents the same month-end questions on
 synthetic stores and on real stores, in one harness with one instruction. On the preview's synthetic stores, Claude
@@ -13,7 +13,7 @@ Opus 5.5 solves 91 of the 96 tasks whose questions also exist on real stores. On
 a store's records say things that did not happen, the best of the four frontier agents solves 24% of runs (5 of 21
 runs: seven tasks, three runs each). The paper has every model and split.
 
-OperatorBench tests whether an AI agent can do an online store's back-office work from the store's own records:
+SellerBench tests whether an AI agent can do an online store's back-office work from the store's own records:
 month-end finance, operations, customers and support. Each task gives the agent one store's exported records as CSV
 files and asks a business question with an exact answer.
 
@@ -83,7 +83,7 @@ The repository also holds:
   stores; `generator/real_rates.json` holds only those distributions' percentiles, with no store-level value.
 - `harness/`: the agent harness behind the paper's API results. One agent loop, providers for Anthropic, OpenAI, xAI
   and Vertex AI (Gemini and partner models), a sandbox for model-written code, and the grader.
-- `paper/OperatorBench_V1.pdf`: the paper.
+- `paper/SellerBench_v1.pdf`: the paper.
 - `sample/`: the fifty lowest-numbered dev tasks with their store records, under CC BY 4.0 for attribution
   and verification.
 - `SHA256SUMS`: a checksum for every file. `commitments/`: salted commitments to the hidden splits, each with RFC 3161
@@ -119,7 +119,7 @@ preview/tasks/<task>/prompt_for_chat_apps.md  the same question, with instructio
 preview/tasks/<task>/task.json                the task's store zip and answer fields
 preview/tasks/<task>/key/answer_key.json      the answer key
 sample/                                       the fifty lowest-numbered dev tasks, under CC BY 4.0
-paper/OperatorBench_V1.pdf                    the paper
+paper/SellerBench_v1.pdf                      the paper
 figures/<chart>.png                           the charts in this README, from the paper
 generator/  harness/  scripts/  tests/  commitments/  provenance/
 bank_v3_routine/  analysis/  REVIEW_RESPONSE_MAP.md
@@ -130,7 +130,7 @@ bank_v3_routine/  analysis/  REVIEW_RESPONSE_MAP.md
 You need Python 3.11 or newer.
 
 ```
-git clone https://github.com/MateFrontier/operatorbench && cd operatorbench
+git clone https://github.com/MateFrontier/sellerbench && cd sellerbench
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 python scripts/release_checks.py checksums     # every file matches SHA256SUMS
@@ -219,7 +219,7 @@ secret seeds, and their tasks have opaque ids.
 
 ## Report a key error
 
-Open a [key dispute](https://github.com/MateFrontier/operatorbench/issues/new?template=key_dispute.yml) for a dev
+Open a [key dispute](https://github.com/MateFrontier/sellerbench/issues/new?template=key_dispute.yml) for a dev
 or preview task. Give the task, the field, your value, your reading of the question, and the records that decide it.
 We reply on the issue. If a dev key is wrong, we fix the generator, which computes every dev key, and release the
 corrected key with a CHANGELOG entry. If a preview key is wrong, the CHANGELOG names the task and the field and says
@@ -246,13 +246,13 @@ Check a copy with `python scripts/release_checks.py checksums`, `sha256sum -c SH
 ## Cite
 
 ```
-@misc{matelabs2026operatorbench,
-  title        = {OperatorBench V1: Are Frontier Agents Ready for Real Stores?},
+@misc{matelabs2026sellerbench,
+  title        = {SellerBench v1: Are Frontier Agents Ready for Real Stores?},
   author       = {Garton-Smith, Rory and Rampono, Elliot and George, Cody and Dixon, Harry and Ehlers, Fletcher and
-                  DeMay, Sofia and Chattopadhyay, Shounak and Volpert, Ashley},
+                  DeMay, Sofia and Volpert, Ashley and Rampono, Brod and Bode, Josh and Lanyon, Paul},
   organization = {Mate Labs, Checkmate Intelligence Inc.},
   year         = {2026},
-  url          = {https://labs.usemate.ai/operatorbench}
+  url          = {https://labs.usemate.ai/sellerbench}
 }
 ```
 
@@ -260,7 +260,7 @@ Check a copy with `python scripts/release_checks.py checksums`, `sha256sum -c SH
 
 ## License
 
-Data (questions, store records, answer keys, solution notes) is under the OperatorBench Evaluation Licence:
+Data (questions, store records, answer keys, solution notes) is under the SellerBench Evaluation Licence:
 evaluation, benchmarking and research use are permitted, and using the data or answer keys to train or
 otherwise improve a machine-learning model requires a separate written licence from Mate. A 50-task sample
 (`sample/`) is CC BY 4.0. Code: MIT. See [LICENSE](LICENSE).

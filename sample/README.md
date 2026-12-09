@@ -6,7 +6,7 @@ and its solution note (`SOLUTION.md`). The tasks are the fifty lowest-numbered d
 their content is identical to `dev/`.
 
 The sample is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0),
-https://creativecommons.org/licenses/by/4.0/. Credit "OperatorBench V1, Mate Labs". The rest of the dev
-split ships under the OperatorBench Evaluation Licence (see LICENSE at the repository root).
+https://creativecommons.org/licenses/by/4.0/. Credit "SellerBench v1, Mate Labs". The rest of the dev
+split ships under the SellerBench Evaluation Licence (see LICENSE at the repository root).
 
 Paths inside `task.json` are relative to the repository root, where the full dev split lives.

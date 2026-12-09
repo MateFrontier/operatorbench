@@ -1,4 +1,4 @@
-# Data card: OperatorBench V1
+# Data card: SellerBench v1
 
 This card follows the questions of *Datasheets for Datasets* (Gebru et al.). It covers what this release holds. The
 paper covers the real-store splits, which we never release.
@@ -205,8 +205,8 @@ one dev store on Linux with Python 3.11 to 3.14 on every push.
 
 ## Distribution
 
-GitHub: https://github.com/MateFrontier/operatorbench. Questions, records, keys and notes are under the
-OperatorBench Evaluation Licence (evaluation, benchmarking and research use; model training requires a written
+GitHub: https://github.com/MateFrontier/sellerbench. Questions, records, keys and notes are under the
+SellerBench Evaluation Licence (evaluation, benchmarking and research use; model training requires a written
 licence from Mate); a 50-task sample (`sample/`) is CC BY 4.0; code is under MIT. `SHA256SUMS` lists a checksum for every file.
 
 ## Maintenance

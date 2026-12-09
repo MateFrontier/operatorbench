@@ -1,4 +1,4 @@
-OperatorBench V1
+SellerBench v1
 Copyright (c) 2026 Checkmate Intelligence Inc. (Mate)
 
 This repository is under two licenses.
@@ -7,7 +7,7 @@ This repository is under two licenses.
    (everything under dev/ and tasks.json), the preview benchmark (preview/), the paper and figures (paper/,
    figures/), the commitments, provenance and pre-registration documents (commitments/, provenance/,
    bank_v3_routine/, bank_v1_hard7/, bank_v4_mkt/), and the base-rate and shortcut-audit analyses
-   (analysis/) are licensed under the OperatorBench Evaluation Licence:
+   (analysis/) are licensed under the SellerBench Evaluation Licence:
 
    a. You may use, copy, modify and redistribute the data and documents for evaluation, benchmarking,
       research and educational purposes.
@@ -19,7 +19,7 @@ This repository is under two licenses.
       or training target requires a training licence.
    d. The 50-task sample under sample/ is additionally available under Creative Commons Attribution 4.0
       International (CC BY 4.0) for attribution and verification: https://creativecommons.org/licenses/by/4.0/.
-      Credit "OperatorBench V1, Mate Labs".
+      Credit "SellerBench v1, Mate Labs".
 
 2. Code: the harness, the generator, the scripts and the tests (everything under harness/, generator/,
    scripts/ and tests/) are licensed under the MIT License:

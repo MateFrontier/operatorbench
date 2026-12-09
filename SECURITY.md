@@ -28,7 +28,7 @@ Please do not use what you found, share it, or test it against our services.
 
 Dev keys and solution notes, and the preview's keys, are public by design. So are the generator and the dev seeds:
 anyone can rebuild the dev split. Please report wrong keys with the
-[key dispute](https://github.com/MateFrontier/operatorbench/issues/new?template=key_dispute.yml) template instead.
+[key dispute](https://github.com/MateFrontier/sellerbench/issues/new?template=key_dispute.yml) template instead.
 
 The harness runs code that a model writes. Run it inside the sandbox (macOS) or inside a container or VM with no
 network. A run outside them is not a vulnerability in this repository.
