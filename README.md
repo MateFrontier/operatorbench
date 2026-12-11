@@ -1,17 +1,25 @@
+<p align="center">
+  <img src="figures/sellerbench_banner.jpg" width="100%" alt="SellerBench v1 — What drives a sale in the $7 trillion ecommerce market?">
+</p>
+
 # SellerBench v1
 
 Rory Garton-Smith, Harry Dixon, Cody George, Elliot Rampono, Fletcher Ehlers, Sofia DeMay, Ashley Volpert, Brod
 Rampono, Josh Bode, Paul Lanyon · Mate Labs, Checkmate Intelligence Inc.
 
-Paper: [paper/SellerBench_v1.pdf](paper/SellerBench_v1.pdf)
+<p>
+  <a href="paper/SellerBench_v1.pdf"><img src="https://img.shields.io/badge/Paper-SellerBench_v1.pdf-05070b?style=flat-square&labelColor=05070b&color=f47230" alt="Paper PDF"></a>
+  <a href="https://labs.usemate.ai/sellerbench"><img src="https://img.shields.io/badge/Leaderboard-labs.usemate.ai%2Fsellerbench-05070b?style=flat-square&labelColor=05070b&color=2e94d6" alt="Leaderboard"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-05070b?style=flat-square&labelColor=05070b&color=5b738f" alt="MIT License"></a>
+  <a href="sample/README.md"><img src="https://img.shields.io/badge/Sample_Split-CC_BY_4.0-05070b?style=flat-square&labelColor=05070b&color=f3bf9f" alt="CC BY 4.0"></a>
+</p>
 
-Paper and leaderboard: https://labs.usemate.ai/sellerbench
-
-Are frontier agents ready for real stores? We gave the same agents the same month-end questions on
-synthetic stores and on real stores, in one harness with one instruction. On the preview's synthetic stores, Claude
-Opus 5.5 solves 91 of the 96 tasks whose questions also exist on real stores. On the hardened real-store split, where
-a store's records say things that did not happen, the best of the four frontier agents solves 24% of runs (5 of 21
-runs: seven tasks, three runs each). The paper has every model and split.
+Are frontier agents ready for real stores? We gave the same four frontier agents, one per lab, the same six business
+questions on synthetic stores and on randomly drawn real ones, in one harness with one neutral instruction, and a
+synthetic score does not forecast a real one: two agents tied at 81% on the calibrated simulator solve 72% and 73% on
+real stores, while the 71% simulator agent leads the real split at 87%. On the hardened real-store split, where a
+store's records say things that did not happen, the best of the four frontier agents solves 24% of runs (5 of 21 runs:
+seven tasks, three runs each). The [paper](paper/SellerBench_v1.pdf) has every model and split.
 
 SellerBench tests whether an AI agent can do an online store's back-office work from the store's own records:
 month-end finance, operations, customers and support. Each task gives the agent one store's exported records as CSV
@@ -20,6 +28,14 @@ files and asks a business question with an exact answer.
 A task counts as **solved only if every field of the answer is right**: money to the cent, percentages to 0.01
 points, counts and yes/no answers exactly. We also report the share of fields right.
 
+<p align="center">
+  <img src="figures/anatomy_of_a_task.png" width="100%" alt="Anatomy of a SellerBench task: The Pack, The Question, The Sandbox, and The Grader">
+</p>
+
+<p align="center">
+  <img src="figures/real_records_vs_reality.png" width="100%" alt="Real store record discrepancies: Paid with no money in, Fulfilled never scanned, Changed after checkout, Approved never collected">
+</p>
+
 This repository holds what anyone can run and check: a synthetic dev split, the preview's synthetic benchmark, the
 store simulator, the harness and the grader. The real-store splits and the marketing track (email A/B tests, subject
 lines and open rates on real records) are never released. Mate runs submitted models on them and returns aggregate
@@ -27,27 +43,37 @@ scores.
 
 ## Results
 
-![Are frontier agents ready for real stores? Solve rates on synthetic and real stores.](figures/sim_to_real.png)
+<p align="center">
+  <img src="figures/sim_to_real.png" width="54%" alt="Solve rates on synthetic and real stores">
+  <img src="figures/hard_tasks.png" width="44%" alt="Hardened real-store tasks heatmap across four frontier models">
+</p>
 
-The same four agents, the same business questions, the same sandbox. Synthetic stores come from the preview benchmark;
-"randomly drawn" real stores get the same six month-end questions; hard cases are real-store tasks where the records
-say something that did not happen.
+The same four agents, the same business questions, the same sandbox. Synthetic stores come from the V1 calibrated
+simulator and the earlier preview benchmark; randomly drawn real stores get the same six month-end questions; hard
+cases are real-store tasks where the records say something that did not happen.
 
 ![Task-level solve rate for every model on every split, with 95% intervals](figures/every_split.png)
 
 Every model on every split the paper scores, with 95% intervals over tasks. Hollow markers are models that filtered or
 checked that split.
 
-### What real customers do
+### What real customers and marketing flows do
 
-Mate's own email and storefront records show what no simulator produces, and what frontier models cannot predict.
+Mate's email, automated-flow and storefront records show what no simulator produces, and what frontier models cannot predict.
+
+<p align="center">
+  <img src="figures/marketing_flows.png" width="100%" alt="916 live automated marketing flows across 30 partner brands">
+</p>
+
+<p align="center">
+  <img src="figures/product_imagery_study.png" width="100%" alt="One product, every kind of main image: add-to-cart differences across 5,344 products at 449 stores">
+</p>
 
 <p>
 <img src="figures/machine_opens.png" width="49%" alt="Two thirds of recorded email opens are machines, by mailbox provider">
 <img src="figures/ab_winners.png" width="49%" alt="Counting only human opens changes the winner of real subject-line A/B tests">
 <img src="figures/predict_customers.png" width="49%" alt="Frontier models predict which real subject line, send time or image won about as often as a coin flip">
 <img src="figures/send_time.png" width="49%" alt="Open rate by send hour on real emails">
-<img src="figures/product_images.png" width="49%" alt="Product image backgrounds and add-to-cart rates within the same store">
 </p>
 
 ## What is in this release
